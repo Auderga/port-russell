@@ -1,4 +1,4 @@
-
+// Documentation de l'API du port de plaisance Russell (format OpenAPI / Swagger)
 const documentation = {
   openapi: '3.0.0',
   info: {
@@ -8,12 +8,12 @@ const documentation = {
   },
 
   components: {
-    
+    // Authentification : le badge (token) est rangé dans un cookie
     securitySchemes: {
       cookieAuth: { type: 'apiKey', in: 'cookie', name: 'token' }
     },
 
-   
+    // Les paramètres qui reviennent souvent
     parameters: {
       catwayId: {
         name: 'id', in: 'path', required: true,
@@ -63,10 +63,11 @@ const documentation = {
     }
   },
 
- 
+  // Par défaut, toutes les routes demandent d'être connecté
   security: [{ cookieAuth: [] }],
 
   paths: {
+    // ===== CONNEXION =====
     '/login': {
       post: {
         tags: ['Connexion'],
@@ -120,17 +121,18 @@ const documentation = {
         }
       }
     },
-    '/catways/{id}':{
+    '/catways/{id}': {
       get: {
         tags: ['Catways'],
         summary: "Voir les détails d'un catway",
         parameters: [{ $ref: '#/components/parameters/catwayId' }],
         responses: {
           200: { description: 'Détails du catway' },
-          404: { description: 'Catway introuvable' }}
+          404: { description: 'Catway introuvable' }
+        }
       },
       put: {
-        tags: ['Catway
+        tags: ['Catways'],
         summary: "Modifier l'état d'un catway (le numéro et le type ne sont pas modifiables)",
         parameters: [{ $ref: '#/components/parameters/catwayId' }],
         requestBody: {
@@ -141,7 +143,11 @@ const documentation = {
             }
           }
         },
-
+        responses: {
+          200: { description: 'Catway modifié' },
+          404: { description: 'Catway introuvable' }
+        }
+      },
       delete: {
         tags: ['Catways'],
         summary: 'Supprimer un catway',
@@ -220,7 +226,7 @@ const documentation = {
       }
     },
 
-
+    // ===== UTILISATEURS =====
     '/users': {
       get: {
         tags: ['Utilisateurs'],
