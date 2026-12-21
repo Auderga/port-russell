@@ -1,0 +1,27 @@
+{
+  "source": {
+    "include": [
+      "app.js",
+      "config",
+      "controllers",
+      "middleware",
+      "models",
+      "routes",
+      "scripts",
+      "services",
+      "utils"
+    ],
+    "includePattern": "\\.js$"
+  },
+  "opts": {
+    "destination": "docs/jsdoc",
+    "recurse": true,
+    "encoding": "utf8",
+    "readme": "README.md"
+  },
+  "templates": {
+    "default": {
+      "includeDate": false
+    }
+  }
+}
