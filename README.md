@@ -35,26 +35,7 @@ Dépôt GitHub | https://github.com/Auderga/port-russell |
 | Documentation | Swagger UI (API) |
 | Hébergement | Render |
 
-##  Architecture
 
-Le code respecte le principe de **séparation des préoccupations** :
-**routes → controllers → services → models**.
-
-```
-port-russell/
-├── app.js                  # Configuration d'Express et démarrage du serveur
-├── config/db.js            # Connexion à MongoDB
-├── routes/                 # Associent une URL et un verbe HTTP à un controller
-├── controllers/            # Reçoivent la requête et renvoient la réponse (codes HTTP)
-├── services/               # Logique métier (règles, vérifications)
-├── models/                 # Schémas Mongoose (accès aux données + validations)
-├── middleware/             # Authentification (401 / redirection) et gestion des erreurs
-├── utils/HttpError.js      # Erreur portant un code HTTP
-├── views/                  # Pages EJS
-├── public/                 # CSS et JavaScript du navigateur (appels à l'API)
-├── scripts/create-admin.js # Création du compte administrateur
-├── docs/swagger.js         # Documentation OpenAPI de l'API
-└── .env.example            # Modèle des variables d'environnement
 ```
 
 ##  Prérequis
@@ -80,14 +61,12 @@ npm install
    ```
 2. Ouvrez `.env` et renseignez les valeurs :
 
-| Variable | Rôle | Exemple |
-|---|---|---|
-| `MONGO_URI` | Adresse de connexion MongoDB (base `russell`) | `mongodb+srv://utilisateur:motdepasse@cluster.mongodb.net/russell` |
-| `JWT_SECRET` | Clé secrète qui signe les jetons de connexion | une longue chaîne aléatoire |
-| `PORT` | Port du serveur en local | `3000` |
-| `ADMIN_USERNAME` | Nom du compte administrateur (script) | `admin` |
-| `ADMIN_EMAIL` | Email du compte administrateur (script) | `admin@exemple.fr` |
-| `ADMIN_PASSWORD` | Mot de passe du compte administrateur (script) | 8 caractères min., lettres et chiffres |
+ `MONGO_URI Adresse de connexion MongoDB (base `russell`)  `mongodb+srv://utilisateur:motdepasse@cluster.mongodb.net/russell` 
+ `JWT_SECRET` Clé secrète qui signe les jetons de connexion une longue chaîne aléatoire |
+`PORT` Port du serveur en local  `3000` 
+ `ADMIN_USERNAME` Nom du compte administrateur (script)  `admin` 
+`ADMIN_EMAIL`  Email du compte administrateur (script) | `admin@exemple.fr` |
+`ADMIN_PASSWORD` Mot de passe du compte administrateur (script)  8 caractères min., lettres et chiffres |
 
 > Le fichier `.env` contient des secrets : il est listé dans `.gitignore` et n'est jamais envoyé sur GitHub.
 
@@ -128,28 +107,6 @@ Ouvrez ensuite http://localhost:3000 et connectez-vous avec le compte administra
   à transmettre dans l'en-tête `Authorization: Bearer <token>`.
 - Sans jeton valide, l'API répond **401** ; les pages du tableau de bord redirigent vers l'accueil.
 
-##  Routes de l'API
-
-| Méthode | Route | Action | Succès |
-|---|---|---|---|
-| POST | `/login` | Connexion | 200 / 302 |
-| GET | `/logout` | Déconnexion | 200 / 302 |
-| GET | `/catways` | Lister les catways | 200 |
-| GET | `/catways/:id` | Détails d'un catway (`id` = numéro) | 200 |
-| POST | `/catways` | Créer un catway | 201 |
-| PUT | `/catways/:id` | Modifier l'état d'un catway | 200 |
-| DELETE | `/catways/:id` | Supprimer un catway | 200 |
-| GET | `/catways/:id/reservations` | Lister les réservations d'un catway | 200 |
-| GET | `/catways/:id/reservations/:idReservation` | Détails d'une réservation | 200 |
-| POST | `/catways/:id/reservations` | Créer une réservation | 201 |
-| PUT | `/catways/:id/reservations/:idReservation` | Modifier une réservation | 200 |
-| DELETE | `/catways/:id/reservations/:idReservation` | Supprimer une réservation | 200 |
-| GET | `/reservations` | Lister toutes les réservations (`?enCours=true` : en cours) | 200 |
-| GET | `/users` | Lister les utilisateurs | 200 |
-| GET | `/users/:email` | Détails d'un utilisateur | 200 |
-| POST | `/users` | Créer un utilisateur | 201 |
-| PUT | `/users/:email` | Modifier un utilisateur | 200 |
-| DELETE | `/users/:email` | Supprimer un utilisateur | 200 |
 
 **Codes d'erreur** : `400` données invalides · `401` non authentifié · `403` action interdite
 (supprimer son propre compte) · `404` ressource introuvable · `409` conflit (doublon, catway déjà réservé,
