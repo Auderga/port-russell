@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Utilisateur</title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Utilisateur : <%= utilisateur.username %></h1>
+
+  <% if (erreur) { %>
+    <p style="color: red;"><%= erreur %></p>
+  <% } %>
+
+  <h2>Détails</h2>
+  <p><strong>Nom d'utilisateur :</strong> <%= utilisateur.username %></p>
+  <p><strong>Email :</strong> <%= utilisateur.email %></p>
+
+  <h2>Modifier</h2>
+  <form action="/pages/users/<%= utilisateur.email %>/modifier" method="POST">
+    <label>Nom d'utilisateur :</label>
+    <input type="text" name="username" value="<%= utilisateur.username %>" required><br><br>
+
+    <label>Email :</label>
+    <input type="email" name="email" value="<%= utilisateur.email %>" required><br><br>
+
+    <label>Nouveau mot de passe (laisser vide pour ne pas le changer) :</label>
+    <input type="password" name="password"><br><br>
+
+    <button type="submit">Enregistrer les modifications</button>
+  </form>
+
+  <p><a href="/pages/users">← Retour à la liste</a></p>
+</body>
+</html>

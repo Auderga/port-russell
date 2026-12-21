@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catways</title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Gestion des catways</h1>
+
+  <% if (erreur) { %>
+    <p style="color: red;"><%= erreur %></p>
+  <% } %>
+
+  <h2>Ajouter un catway</h2>
+  <form action="/pages/catways" method="POST">
+    <label>Numéro :</label>
+    <input type="number" name="catwayNumber" min="1" required>
+
+    <label>Type :</label>
+    <select name="catwayType" required>
+      <option value="short">short</option>
+      <option value="long">long</option>
+    </select>
+
+    <label>État :</label>
+    <input type="text" name="catwayState" required>
+
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <h2>Liste des catways</h2>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Numéro</th>
+      <th>Type</th>
+      <th>État (modifiable)</th>
+      <th>Actions</th>
+    </tr>
+    <% catways.forEach(function (catway) { %>
+      <tr>
+        <td><%= catway.catwayNumber %></td>
+        <td><%= catway.catwayType %></td>
+        <td>
+          <form action="/pages/catways/<%= catway.catwayNumber %>/modifier" method="POST">
+            <input type="text" name="catwayState" value="<%= catway.catwayState %>" required>
+            <button type="submit">Modifier</button>
+          </form>
+        </td>
+        <td>
+          <a href="/pages/catways/<%= catway.catwayNumber %>">Détails</a>
+          <form action="/pages/catways/<%= catway.catwayNumber %>/supprimer" method="POST"
+                onsubmit="return confirm('Supprimer ce catway ?');" style="display:inline;">
+            <button type="submit">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+    <% }); %>
+  </table>
+</body>
+</html>

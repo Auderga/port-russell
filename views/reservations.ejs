@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réservations</title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Gestion des réservations</h1>
+
+  <% if (erreur) { %>
+    <p style="color: red;"><%= erreur %></p>
+  <% } %>
+
+  <h2>Ajouter une réservation</h2>
+  <form action="/pages/reservations" method="POST">
+    <label>Catway :</label>
+    <select name="catwayNumber" required>
+      <% catways.forEach(function (catway) { %>
+        <option value="<%= catway.catwayNumber %>">n°<%= catway.catwayNumber %> (<%= catway.catwayType %>)</option>
+      <% }); %>
+    </select><br><br>
+
+    <label>Nom du client :</label>
+    <input type="text" name="clientName" required><br><br>
+
+    <label>Nom du bateau :</label>
+    <input type="text" name="boatName" required><br><br>
+
+    <label>Date de début :</label>
+    <input type="date" name="startDate" required><br><br>
+
+    <label>Date de fin :</label>
+    <input type="date" name="endDate" required><br><br>
+
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <h2>Liste des réservations</h2>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Catway</th>
+      <th>Client</th>
+      <th>Bateau</th>
+      <th>Début</th>
+      <th>Fin</th>
+      <th>Actions</th>
+    </tr>
+    <% reservations.forEach(function (reservation) { %>
+      <tr>
+        <td><%= reservation.catwayNumber %></td>
+        <td><%= reservation.clientName %></td>
+        <td><%= reservation.boatName %></td>
+        <td><%= reservation.startDate.toLocaleDateString('fr-FR') %></td>
+        <td><%= reservation.endDate.toLocaleDateString('fr-FR') %></td>
+        <td>
+          <a href="/pages/reservations/<%= reservation._id %>">Détails / Modifier</a>
+          <form action="/pages/reservations/<%= reservation._id %>/supprimer" method="POST"
+                onsubmit="return confirm('Supprimer cette réservation ?');" style="display:inline;">
+            <button type="submit">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+    <% }); %>
+  </table>
+</body>
+</html>

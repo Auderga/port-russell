@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catway <%= catway.catwayNumber %></title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Catway n°<%= catway.catwayNumber %></h1>
+  <p><strong>Type :</strong> <%= catway.catwayType %></p>
+  <p><strong>État :</strong> <%= catway.catwayState %></p>
+
+  <p><a href="/pages/catways">← Retour à la liste</a></p>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réservation</title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Réservation – catway n°<%= reservation.catwayNumber %></h1>
+
+  <% if (erreur) { %>
+    <p style="color: red;"><%= erreur %></p>
+  <% } %>
+
+  <h2>Détails</h2>
+  <p><strong>Client :</strong> <%= reservation.clientName %></p>
+  <p><strong>Bateau :</strong> <%= reservation.boatName %></p>
+  <p><strong>Du</strong> <%= reservation.startDate.toLocaleDateString('fr-FR') %>
+     <strong>au</strong> <%= reservation.endDate.toLocaleDateString('fr-FR') %></p>
+
+  <h2>Modifier</h2>
+  <form action="/pages/reservations/<%= reservation._id %>/modifier" method="POST">
+    <label>Nom du client :</label>
+    <input type="text" name="clientName" value="<%= reservation.clientName %>" required><br><br>
+
+    <label>Nom du bateau :</label>
+    <input type="text" name="boatName" value="<%= reservation.boatName %>" required><br><br>
+
+    <label>Date de début :</label>
+    <input type="date" name="startDate" value="<%= reservation.startDate.toISOString().slice(0, 10) %>" required><br><br>
+
+    <label>Date de fin :</label>
+    <input type="date" name="endDate" value="<%= reservation.endDate.toISOString().slice(0, 10) %>" required><br><br>
+
+    <button type="submit">Enregistrer les modifications</button>
+  </form>
+
+  <p><a href="/pages/reservations">← Retour à la liste</a></p>
+</body>
+</html>

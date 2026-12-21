@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Utilisateurs</title>
+</head>
+<body>
+  <%- include('partials/menu') %>
+
+  <h1>Gestion des utilisateurs</h1>
+
+  <% if (erreur) { %>
+    <p style="color: red;"><%= erreur %></p>
+  <% } %>
+
+  <h2>Ajouter un utilisateur</h2>
+  <form action="/pages/users" method="POST">
+    <label>Nom d'utilisateur :</label>
+    <input type="text" name="username" required><br><br>
+
+    <label>Email :</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Mot de passe (8 caractères minimum) :</label>
+    <input type="password" name="password" minlength="8" required><br><br>
+
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <h2>Liste des utilisateurs</h2>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Nom d'utilisateur</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+    <% users.forEach(function (user) { %>
+      <tr>
+        <td><%= user.username %></td>
+        <td><%= user.email %></td>
+        <td>
+          <a href="/pages/users/<%= user.email %>">Détails / Modifier</a>
+          <% if (user.email !== moi) { %>
+            <form action="/pages/users/<%= user.email %>/supprimer" method="POST"
+                  onsubmit="return confirm('Supprimer cet utilisateur ?');" style="display:inline;">
+              <button type="submit">Supprimer</button>
+            </form>
+          <% } else { %>
+            (vous)
+          <% } %>
+        </td>
+      </tr>
+    <% }); %>
+  </table>
+</body>
+</html>
