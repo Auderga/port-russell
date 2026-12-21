@@ -1,26 +1,18 @@
-# ⚓ Port de plaisance Russell – API de gestion des catways
+#  Port de plaisance Russell – API de gestion des catways
 
 Application web et API REST privée de la capitainerie du port de plaisance Russell.
 Elle permet de gérer les **catways** (petits appontements où les bateaux s'amarrent),
 les **réservations** des plaisanciers et les **comptes utilisateurs** de la capitainerie.
 
-## 🔗 Liens
+##  Liens
+Application en ligne | https://port-russell-tl86.onrender.com |
+Documentation de l'API (Swagger) | https://port-russell-tl86.onrender.com/api-docs |
+Dépôt GitHub | https://github.com/Auderga/port-russell |
 
-| | |
-|---|---|
-| Application en ligne | https://port-russell-tl86.onrender.com |
-| Documentation de l'API (Swagger) | https://port-russell-tl86.onrender.com/api-docs |
-| Dépôt GitHub | https://github.com/Auderga/port-russell |
 
-> L'application est hébergée sur l'offre gratuite de Render : après une période d'inactivité,
-> le premier chargement peut prendre jusqu'à une minute.
->
-> **Compte de test** : les identifiants sont transmis séparément avec le rendu du devoir
-> (ils ne sont volontairement pas publiés dans ce dépôt).
 
----
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
 - **Page d'accueil** : présentation de l'application, formulaire de connexion, liens vers la documentation.
 - **Tableau de bord** (après connexion) : menu, nom et email de l'utilisateur connecté, date du jour, tableau des réservations en cours.
@@ -33,10 +25,9 @@ les **réservations** des plaisanciers et les **comptes utilisateurs** de la cap
 - **API REST privée** : toutes les routes (sauf la connexion) exigent d'être authentifié ; sinon l'API répond **401**.
 - Les pages du tableau de bord chargent leurs données par **appels asynchrones à l'API** (`fetch`).
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
-| Rôle | Outil |
-|---|---|
+
 | Serveur | Node.js, Express 5 |
 | Base de données | MongoDB (MongoDB Atlas) avec Mongoose |
 | Pages | EJS (moteur de templates), HTML, CSS, JavaScript (fetch) |
@@ -44,7 +35,7 @@ les **réservations** des plaisanciers et les **comptes utilisateurs** de la cap
 | Documentation | Swagger UI (API) |
 | Hébergement | Render |
 
-## 🗂️ Architecture
+##  Architecture
 
 Le code respecte le principe de **séparation des préoccupations** :
 **routes → controllers → services → models**.
@@ -66,14 +57,14 @@ port-russell/
 └── .env.example            # Modèle des variables d'environnement
 ```
 
-## ✅ Prérequis
+##  Prérequis
 
 - [Node.js](https://nodejs.org/) version 20 ou plus (avec npm)
 - [Git](https://git-scm.com/)
 - Une base **MongoDB** : un cluster gratuit [MongoDB Atlas](https://www.mongodb.com/atlas) ou MongoDB installé en local
 - (Facultatif) [MongoDB Compass](https://www.mongodb.com/products/compass) pour importer les données
 
-## 📦 Installation
+##  Installation
 
 ```bash
 git clone https://github.com/Auderga/port-russell.git
@@ -81,7 +72,7 @@ cd port-russell
 npm install
 ```
 
-## ⚙️ Configuration
+##  Configuration
 
 1. Copiez le modèle de configuration :
    ```bash
@@ -119,7 +110,7 @@ npm run create-admin
 Le script lit `ADMIN_USERNAME`, `ADMIN_EMAIL` et `ADMIN_PASSWORD` dans `.env`.
 Il crée le compte, ou met à jour son mot de passe s'il existe déjà.
 
-## ▶️ Lancement
+##  Lancement
 
 ```bash
 npm start        # lance le serveur
@@ -128,7 +119,7 @@ npm run dev      # lance le serveur et le redémarre à chaque modification
 
 Ouvrez ensuite http://localhost:3000 et connectez-vous avec le compte administrateur.
 
-## 🔐 Authentification
+##  Authentification
 
 - **Depuis le site** : le formulaire de la page d'accueil envoie `POST /login`.
   Le jeton est rangé dans un cookie HttpOnly, puis l'utilisateur arrive sur le tableau de bord.
@@ -137,7 +128,7 @@ Ouvrez ensuite http://localhost:3000 et connectez-vous avec le compte administra
   à transmettre dans l'en-tête `Authorization: Bearer <token>`.
 - Sans jeton valide, l'API répond **401** ; les pages du tableau de bord redirigent vers l'accueil.
 
-## 📚 Routes de l'API
+##  Routes de l'API
 
 | Méthode | Route | Action | Succès |
 |---|---|---|---|
@@ -167,7 +158,7 @@ catway avec réservations) · `500` erreur serveur.
 Le détail de chaque route (paramètres, corps, réponses) est dans la
 [documentation Swagger](https://port-russell-tl86.onrender.com/api-docs).
 
-## 📖 Documentation du code
+##  Documentation du code
 
 Le code peut être documenté au format **JSDoc**. Pour générer la documentation dans `docs/jsdoc/` :
 
@@ -175,7 +166,7 @@ Le code peut être documenté au format **JSDoc**. Pour générer la documentati
 npm run doc
 ```
 
-## 🚀 Déploiement (Render)
+##  Déploiement (Render)
 
 1. Créer un **Web Service** relié au dépôt GitHub (branche `main`).
 2. Build command : `npm install` — Start command : `npm start`.
@@ -184,6 +175,6 @@ npm run doc
 
 Chaque fusion sur `main` redéploie automatiquement l'application.
 
-## 👤 Auteure
+##  Auteure
 
 Aude-Emmanuelle Riga – Centre Européen de Formation, formation Développeur web.
