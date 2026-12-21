@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Utilisateur</title>
+  <%- include('partials/head') %>
+  <title>Utilisateur – Port Russell</title>
 </head>
 <body>
   <%- include('partials/menu') %>
 
-  <h1>Utilisateur : <%= utilisateur.username %></h1>
+  <main class="contenu" id="page-user" data-email="<%= emailUtilisateur %>" data-moi="<%= user.email %>">
+    <p><a href="/pages/users">← Retour à la liste des utilisateurs</a></p>
+    <h1>Utilisateur</h1>
 
-  <% if (erreur) { %>
-    <p style="color: red;"><%= erreur %></p>
-  <% } %>
+    <section class="carte">
+      <h2>Détails</h2>
+      <p>Nom d'utilisateur : <strong id="detail-username">…</strong></p>
+      <p>Email : <strong id="detail-email">…</strong></p>
+    </section>
 
-  <h2>Détails</h2>
-  <p><strong>Nom d'utilisateur :</strong> <%= utilisateur.username %></p>
-  <p><strong>Email :</strong> <%= utilisateur.email %></p>
+    <section class="carte">
+      <h2>Modifier</h2>
+      <form id="form-modification" class="formulaire">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" minlength="2" maxlength="50" required>
 
-  <h2>Modifier</h2>
-  <form action="/pages/users/<%= utilisateur.email %>/modifier" method="POST">
-    <label>Nom d'utilisateur :</label>
-    <input type="text" name="username" value="<%= utilisateur.username %>" required><br><br>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
 
-    <label>Email :</label>
-    <input type="email" name="email" value="<%= utilisateur.email %>" required><br><br>
+        <label for="password">Nouveau mot de passe (laisser vide pour ne pas le changer)</label>
+        <input type="password" id="password" name="password" minlength="8" autocomplete="new-password">
 
-    <label>Nouveau mot de passe (laisser vide pour ne pas le changer) :</label>
-    <input type="password" name="password"><br><br>
+        <button type="submit">Enregistrer les modifications</button>
+      </form>
+      <button id="bouton-supprimer" class="danger">Supprimer cet utilisateur</button>
+    </section>
+  </main>
 
-    <button type="submit">Enregistrer les modifications</button>
-  </form>
-
-  <p><a href="/pages/users">← Retour à la liste</a></p>
+  <script src="/js/api.js"></script>
+  <script src="/js/user-details.js"></script>
 </body>
 </html>

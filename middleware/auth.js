@@ -1,24 +1,68 @@
-const jwt = require('jsonwebtoken');
+/**
+ * @file Middlewares d'authentification.
+ * - `protegerApi` : pour l'API, renvoie une erreur 401 si l'utilisateur n'est pas connecté.
+ * - `protegerPage` : pour les pages web, redirige vers l'accueil si l'utilisateur n'est pas connecté.
+ * @module middleware/auth
+ */
 
-// Vérifie que l'utilisateur est connecté avant de le laisser passer
-function verifierConnexion(req, res, next) {
-  const token = req.cookies.token;
+const authService = require('../services/authService');
 
-  // Pas de badge : retour à la page d'accueil
-  if (!token) {
-    return res.redirect('/');
+/**
+ * Récupère le jeton JWT de la requête :
+ * dans l'en-tête `Authorization: Bearer <jeton>` ou dans le cookie `token`.
+ *
+ * @param {express.Request} req
+ * @returns {string|undefined} Le jeton, ou undefined s'il n'y en a pas.
+ */
+function lireJeton(req) {
+  const entete = req.headers.authorization;
+  if (entete && entete.startsWith('Bearer ')) {
+    return entete.slice(7);
   }
+  return req.cookies ? req.cookies.token : undefined;
+}
 
+/**
+ * Protège les routes de l'API : 401 si le jeton est absent, invalide ou expiré.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @param {express.NextFunction} next
+ * @returns {void}
+ */
+function protegerApi(req, res, next) {
+  const jeton = lireJeton(req);
+  if (!jeton) {
+    return res.status(401).json({ message: 'Authentification requise' });
+  }
   try {
-    // On vérifie que le badge est valide et on récupère les infos de l'utilisateur
-    const infos = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = infos;
-    next(); // On le laisse passer
+    req.user = authService.verifierJeton(jeton);
+    return next();
   } catch (erreur) {
-    // Badge faux ou expiré : on le supprime et retour à l'accueil
-    res.clearCookie('token');
-    res.redirect('/');
+    return res.status(401).json({ message: 'Session invalide ou expirée, veuillez vous reconnecter' });
   }
 }
 
-module.exports = verifierConnexion;
+/**
+ * Protège les pages web : redirige vers l'accueil si l'utilisateur n'est pas connecté.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @param {express.NextFunction} next
+ * @returns {void}
+ */
+function protegerPage(req, res, next) {
+  const jeton = lireJeton(req);
+  if (!jeton) {
+    return res.redirect('/');
+  }
+  try {
+    req.user = authService.verifierJeton(jeton);
+    return next();
+  } catch (erreur) {
+    res.clearCookie('token');
+    return res.redirect('/');
+  }
+}
+
+module.exports = { lireJeton, protegerApi, protegerPage };

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: controllers/pageController.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: controllers/pageController.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file Controller des pages web (EJS).
+ * Les pages n'affichent qu'une structure : les données sont chargées
+ * par des appels asynchrones à l'API (fichiers du dossier public/js).
+ * @module controllers/pageController
+ */
+
+/**
+ * GET / : page d'accueil (présentation, connexion, lien vers la documentation).
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function accueil(req, res) {
+  res.render('index', { erreur: null });
+}
+
+/**
+ * GET /dashboard : tableau de bord de l'utilisateur connecté.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function tableauDeBord(req, res) {
+  const dateDuJour = new Date().toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'America/Martinique'
+  });
+  res.render('dashboard', { user: req.user, dateDuJour: dateDuJour });
+}
+
+/**
+ * GET /pages/catways : page de gestion des catways.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageCatways(req, res) {
+  res.render('catways', { user: req.user });
+}
+
+/**
+ * GET /pages/catways/:id : page de détails d'un catway.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageCatwayDetails(req, res) {
+  res.render('catway-details', { user: req.user, catwayId: req.params.id });
+}
+
+/**
+ * GET /pages/reservations : page de gestion des réservations.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageReservations(req, res) {
+  res.render('reservations', { user: req.user });
+}
+
+/**
+ * GET /pages/catways/:id/reservations/:idReservation : détails d'une réservation.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageReservationDetails(req, res) {
+  res.render('reservation-details', {
+    user: req.user,
+    catwayId: req.params.id,
+    idReservation: req.params.idReservation
+  });
+}
+
+/**
+ * GET /pages/users : page de gestion des utilisateurs.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageUsers(req, res) {
+  res.render('users', { user: req.user });
+}
+
+/**
+ * GET /pages/users/:email : détails d'un utilisateur.
+ *
+ * @param {express.Request} req
+ * @param {express.Response} res
+ * @returns {void}
+ */
+function pageUserDetails(req, res) {
+  res.render('user-details', { user: req.user, emailUtilisateur: req.params.email });
+}
+
+module.exports = {
+  accueil,
+  tableauDeBord,
+  pageCatways,
+  pageCatwayDetails,
+  pageReservations,
+  pageReservationDetails,
+  pageUsers,
+  pageUserDetails
+};
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-app.html">app</a></li><li><a href="module-config_db.html">config/db</a></li><li><a href="module-controllers_authController.html">controllers/authController</a></li><li><a href="module-controllers_catwayController.html">controllers/catwayController</a></li><li><a href="module-controllers_pageController.html">controllers/pageController</a></li><li><a href="module-controllers_reservationController.html">controllers/reservationController</a></li><li><a href="module-controllers_userController.html">controllers/userController</a></li><li><a href="module-middleware_auth.html">middleware/auth</a></li><li><a href="module-middleware_errorHandler.html">middleware/errorHandler</a></li><li><a href="module-models_Catway.html">models/Catway</a></li><li><a href="module-models_Reservation.html">models/Reservation</a></li><li><a href="module-models_User.html">models/User</a></li><li><a href="module-routes_auth.html">routes/auth</a></li><li><a href="module-routes_catways.html">routes/catways</a></li><li><a href="module-routes_pages.html">routes/pages</a></li><li><a href="module-routes_reservations.html">routes/reservations</a></li><li><a href="module-routes_users.html">routes/users</a></li><li><a href="module-scripts_create-admin.html">scripts/create-admin</a></li><li><a href="module-services_authService.html">services/authService</a></li><li><a href="module-services_catwayService.html">services/catwayService</a></li><li><a href="module-services_reservationService.html">services/reservationService</a></li><li><a href="module-services_userService.html">services/userService</a></li><li><a href="module-utils_HttpError.html">utils/HttpError</a></li></ul><h3>Classes</h3><ul><li><a href="module-utils_HttpError-HttpError.html">HttpError</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

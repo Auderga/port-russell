@@ -1,40 +1,34 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Tableau de bord</title>
+  <%- include('partials/head') %>
+  <title>Tableau de bord – Port Russell</title>
 </head>
 <body>
   <%- include('partials/menu') %>
 
-  <h1>Tableau de bord</h1>
+  <main class="contenu">
+    <h1>Tableau de bord</h1>
 
-  <p>Utilisateur connecté : <strong><%= user.username %></strong> (<%= user.email %>)</p>
-  <p>Date du jour : <%= date %></p>
+    <section class="carte infos">
+      <p>Utilisateur connecté : <strong><%= user.username %></strong> (<%= user.email %>)</p>
+      <p>Date du jour : <strong><%= dateDuJour %></strong></p>
+    </section>
 
-  <h2>Réservations en cours</h2>
+    <section class="carte">
+      <h2>Réservations en cours</h2>
+      <table>
+        <thead>
+          <tr><th>Catway</th><th>Client</th><th>Bateau</th><th>Début</th><th>Fin</th><th></th></tr>
+        </thead>
+        <tbody id="reservations-en-cours">
+          <tr><td colspan="6">Chargement…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
 
-  <% if (reservations.length === 0) { %>
-    <p>Aucune réservation en cours aujourd'hui.</p>
-  <% } else { %>
-    <table border="1" cellpadding="5">
-      <tr>
-        <th>Catway</th>
-        <th>Client</th>
-        <th>Bateau</th>
-        <th>Début</th>
-        <th>Fin</th>
-      </tr>
-      <% reservations.forEach(function (reservation) { %>
-        <tr>
-          <td><%= reservation.catwayNumber %></td>
-          <td><%= reservation.clientName %></td>
-          <td><%= reservation.boatName %></td>
-          <td><%= reservation.startDate.toLocaleDateString('fr-FR') %></td>
-          <td><%= reservation.endDate.toLocaleDateString('fr-FR') %></td>
-        </tr>
-      <% }); %>
-    </table>
-  <% } %>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
 </body>
 </html>

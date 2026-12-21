@@ -1,68 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Réservations</title>
+  <%- include('partials/head') %>
+  <title>Réservations – Port Russell</title>
 </head>
 <body>
   <%- include('partials/menu') %>
 
-  <h1>Gestion des réservations</h1>
+  <main class="contenu">
+    <h1>Gestion des réservations</h1>
 
-  <% if (erreur) { %>
-    <p style="color: red;"><%= erreur %></p>
-  <% } %>
+    <section class="carte">
+      <h2>Ajouter une réservation</h2>
+      <form id="form-creation" class="formulaire">
+        <label for="catwayNumber">Catway</label>
+        <select id="catwayNumber" name="catwayNumber" required></select>
 
-  <h2>Ajouter une réservation</h2>
-  <form action="/pages/reservations" method="POST">
-    <label>Catway :</label>
-    <select name="catwayNumber" required>
-      <% catways.forEach(function (catway) { %>
-        <option value="<%= catway.catwayNumber %>">n°<%= catway.catwayNumber %> (<%= catway.catwayType %>)</option>
-      <% }); %>
-    </select><br><br>
+        <label for="clientName">Nom du client</label>
+        <input type="text" id="clientName" name="clientName" minlength="2" maxlength="100" required>
 
-    <label>Nom du client :</label>
-    <input type="text" name="clientName" required><br><br>
+        <label for="boatName">Nom du bateau</label>
+        <input type="text" id="boatName" name="boatName" minlength="2" maxlength="100" required>
 
-    <label>Nom du bateau :</label>
-    <input type="text" name="boatName" required><br><br>
+        <label for="startDate">Date de début</label>
+        <input type="date" id="startDate" name="startDate" required>
 
-    <label>Date de début :</label>
-    <input type="date" name="startDate" required><br><br>
+        <label for="endDate">Date de fin</label>
+        <input type="date" id="endDate" name="endDate" required>
 
-    <label>Date de fin :</label>
-    <input type="date" name="endDate" required><br><br>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
 
-    <button type="submit">Ajouter</button>
-  </form>
+    <section class="carte">
+      <h2>Liste des réservations</h2>
+      <table>
+        <thead>
+          <tr><th>Catway</th><th>Client</th><th>Bateau</th><th>Début</th><th>Fin</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="liste-reservations">
+          <tr><td colspan="6">Chargement…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
 
-  <h2>Liste des réservations</h2>
-  <table border="1" cellpadding="5">
-    <tr>
-      <th>Catway</th>
-      <th>Client</th>
-      <th>Bateau</th>
-      <th>Début</th>
-      <th>Fin</th>
-      <th>Actions</th>
-    </tr>
-    <% reservations.forEach(function (reservation) { %>
-      <tr>
-        <td><%= reservation.catwayNumber %></td>
-        <td><%= reservation.clientName %></td>
-        <td><%= reservation.boatName %></td>
-        <td><%= reservation.startDate.toLocaleDateString('fr-FR') %></td>
-        <td><%= reservation.endDate.toLocaleDateString('fr-FR') %></td>
-        <td>
-          <a href="/pages/reservations/<%= reservation._id %>">Détails / Modifier</a>
-          <form action="/pages/reservations/<%= reservation._id %>/supprimer" method="POST"
-                onsubmit="return confirm('Supprimer cette réservation ?');" style="display:inline;">
-            <button type="submit">Supprimer</button>
-          </form>
-        </td>
-      </tr>
-    <% }); %>
-  </table>
+  <script src="/js/api.js"></script>
+  <script src="/js/reservations.js"></script>
 </body>
 </html>

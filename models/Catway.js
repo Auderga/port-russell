@@ -1,23 +1,42 @@
+/**
+ * @file Modèle Mongoose d'un catway (petit appontement pour amarrer un bateau).
+ * @module models/Catway
+ */
+
 const mongoose = require('mongoose');
 
-// Descript catway
+/**
+ * @typedef {Object} Catway
+ * @property {number} catwayNumber - Numéro unique du catway (entier positif).
+ * @property {('long'|'short')} catwayType - Type du catway : "long" ou "short".
+ * @property {string} catwayState - Description de l'état de la passerelle.
+ */
+
 const catwaySchema = new mongoose.Schema({
-  // Numéro du catway : obligatoire et unique
   catwayNumber: {
     type: Number,
-    required: true,
-    unique: true
+    required: [true, 'Le numéro du catway est obligatoire'],
+    unique: true,
+    min: [1, 'Le numéro du catway doit être supérieur ou égal à 1'],
+    validate: {
+      validator: Number.isInteger,
+      message: 'Le numéro du catway doit être un nombre entier'
+    }
   },
-  // Type : seulement "long" ou "short"
   catwayType: {
     type: String,
-    required: true,
-    enum: ['long', 'short']
+    required: [true, 'Le type du catway est obligatoire'],
+    enum: {
+      values: ['long', 'short'],
+      message: 'Le type du catway doit être "long" ou "short"'
+    }
   },
-  // DescripT l'état de la passerelle
   catwayState: {
     type: String,
-    required: true
+    required: [true, "L'état du catway est obligatoire"],
+    trim: true,
+    minlength: [2, "L'état du catway doit contenir au moins 2 caractères"],
+    maxlength: [500, "L'état du catway ne doit pas dépasser 500 caractères"]
   }
 });
 

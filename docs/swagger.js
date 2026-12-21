@@ -1,16 +1,28 @@
-// Documentation de l'API du port de plaisance Russell (format OpenAPI / Swagger)
+/**
+ * @file Documentation de l'API au format OpenAPI 3 (affichée par Swagger UI sur /api-docs).
+ * @module docs/swagger
+ */
 const documentation = {
   openapi: '3.0.0',
   info: {
     title: 'API du Port de plaisance Russell',
     version: '1.0.0',
-    description: "API privée de la capitainerie pour gérer les catways, les réservations et les utilisateurs. Toutes les routes (sauf /login) nécessitent d'être connecté."
+    description: "API privée de la capitainerie pour gérer les catways, les réservations et les utilisateurs. Toutes les routes (sauf /login) nécessitent d'être connecté : soit avec le cookie posé à la connexion, soit avec l'en-tête Authorization: Bearer <jeton>. Pour tester ici : appelez POST /login avec un corps JSON, copiez le jeton reçu, puis cliquez sur « Authorize ». Sans connexion, l'API répond 401."
   },
 
   components: {
     // Authentification : le badge (token) est rangé dans un cookie
     securitySchemes: {
-      cookieAuth: { type: 'apiKey', in: 'cookie', name: 'token' }
+      cookieAuth: { type: 'apiKey', in: 'cookie', name: 'token' },
+      bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }
+    },
+
+    // Réponses communes
+    responses: {
+      NonAuthentifie: {
+        description: 'Non authentifié : jeton absent, invalide ou expiré',
+        content: { 'application/json': { example: { message: 'Authentification requise' } } }
+      }
     },
 
     // Les paramètres qui reviennent souvent
@@ -28,7 +40,7 @@ const documentation = {
       email: {
         name: 'email', in: 'path', required: true,
         description: "Email de l'utilisateur",
-        schema: { type: 'string', example: 'admin@port-russell.fr' }
+        schema: { type: 'string', example: 'admin@exemple.fr' }
       }
     },
 
@@ -56,15 +68,15 @@ const documentation = {
         type: 'object',
         properties: {
           username: { type: 'string', example: 'admin' },
-          email: { type: 'string', example: 'admin@port-russell.fr' },
-          password: { type: 'string', example: 'Capitainerie2026', description: '8 caractères minimum' }
+          email: { type: 'string', example: 'admin@exemple.fr' },
+          password: { type: 'string', example: 'MotDePasse123', description: '8 caractères minimum, au moins une lettre et un chiffre (jamais renvoyé par l\'API)' }
         }
       }
     }
   },
 
   // Par défaut, toutes les routes demandent d'être connecté
-  security: [{ cookieAuth: [] }],
+  security: [{ cookieAuth: [] }, { bearerAuth: [] }],
 
   paths: {
     // ===== CONNEXION =====
@@ -76,20 +88,35 @@ const documentation = {
         requestBody: {
           required: true,
           content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['email', 'password'],
+                properties: {
+                  email: { type: 'string', example: 'utilisateur@exemple.fr' },
+                  password: { type: 'string', example: 'MotDePasse123' }
+                }
+              }
+            },
             'application/x-www-form-urlencoded': {
               schema: {
                 type: 'object',
                 properties: {
-                  email: { type: 'string', example: 'admin@port-russell.fr' },
-                  password: { type: 'string', example: 'Capitainerie2026' }
+                  email: { type: 'string' },
+                  password: { type: 'string' }
                 }
               }
             }
           }
         },
         responses: {
-          302: { description: 'Connexion réussie : redirection vers le tableau de bord' },
-          200: { description: "Email ou mot de passe incorrect : la page d'accueil est réaffichée avec un message" }
+          200: {
+            description: 'Connexion réussie (appel JSON) : le jeton est renvoyé et posé dans un cookie',
+            content: { 'application/json': { example: { message: 'Connexion réussie', token: 'eyJhbGciOi...' } } }
+          },
+          302: { description: 'Connexion réussie depuis le formulaire : redirection vers le tableau de bord' },
+          400: { description: 'Email ou mot de passe manquant' },
+          401: { description: 'Email ou mot de passe incorrect' }
         }
       }
     },
@@ -97,7 +124,25 @@ const documentation = {
       get: {
         tags: ['Connexion'],
         summary: 'Se déconnecter',
-        responses: { 302: { description: "Déconnexion : redirection vers la page d'accueil" } }
+        security: [],
+        responses: {
+          200: { description: 'Déconnexion réussie (appel JSON)' },
+          302: { description: "Déconnexion : redirection vers la page d'accueil" }
+        }
+      }
+    },
+
+    // ===== LISTE GLOBALE DES RÉSERVATIONS =====
+    '/reservations': {
+      get: {
+        tags: ['Réservations'],
+        summary: 'Lister toutes les réservations (tous catways)',
+        parameters: [{
+          name: 'enCours', in: 'query', required: false,
+          description: 'Mettre "true" pour ne garder que les réservations en cours aujourd\'hui',
+          schema: { type: 'string', enum: ['true', 'false'] }
+        }],
+        responses: { 200: { description: 'Liste des réservations' } }
       }
     },
 
@@ -117,7 +162,8 @@ const documentation = {
         },
         responses: {
           201: { description: 'Catway créé' },
-          400: { description: 'Données invalides ou numéro déjà utilisé' }
+          400: { description: 'Données invalides' },
+          409: { description: 'Ce numéro de catway existe déjà' }
         }
       }
     },
@@ -150,11 +196,12 @@ const documentation = {
       },
       delete: {
         tags: ['Catways'],
-        summary: 'Supprimer un catway',
+        summary: 'Supprimer un catway (impossible s\'il a des réservations en cours ou à venir)',
         parameters: [{ $ref: '#/components/parameters/catwayId' }],
         responses: {
           200: { description: 'Catway supprimé' },
-          404: { description: 'Catway introuvable' }
+          404: { description: 'Catway introuvable' },
+          409: { description: 'Le catway a des réservations en cours ou à venir' }
         }
       }
     },
@@ -178,7 +225,8 @@ const documentation = {
         responses: {
           201: { description: 'Réservation créée' },
           400: { description: 'Données invalides (ex : date de fin avant la date de début)' },
-          404: { description: 'Catway introuvable' }
+          404: { description: 'Catway introuvable' },
+          409: { description: 'Catway déjà réservé sur cette période' }
         }
       }
     },
@@ -242,7 +290,8 @@ const documentation = {
         },
         responses: {
           201: { description: 'Utilisateur créé' },
-          400: { description: 'Données invalides ou email déjà utilisé' }
+          400: { description: 'Données invalides' },
+          409: { description: 'Cet email est déjà utilisé' }
         }
       }
     },
@@ -272,15 +321,25 @@ const documentation = {
       },
       delete: {
         tags: ['Utilisateurs'],
-        summary: 'Supprimer un utilisateur',
+        summary: 'Supprimer un utilisateur (pas son propre compte)',
         parameters: [{ $ref: '#/components/parameters/email' }],
         responses: {
           200: { description: 'Utilisateur supprimé' },
+          403: { description: 'Impossible de supprimer son propre compte' },
           404: { description: 'Utilisateur introuvable' }
         }
       }
     }
   }
 };
+
+// Toutes les routes protégées peuvent répondre 401 si l'utilisateur n'est pas connecté
+Object.values(documentation.paths).forEach(function (operations) {
+  Object.values(operations).forEach(function (operation) {
+    if (!operation.security) {
+      operation.responses[401] = { $ref: '#/components/responses/NonAuthentifie' };
+    }
+  });
+});
 
 module.exports = documentation;
