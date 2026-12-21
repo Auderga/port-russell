@@ -10,7 +10,6 @@ les **réservations** des plaisanciers et les **comptes utilisateurs** de la cap
 |---|---|
 | Application en ligne | https://port-russell-tl86.onrender.com |
 | Documentation de l'API (Swagger) | https://port-russell-tl86.onrender.com/api-docs |
-| Documentation du code (JSDoc) | https://port-russell-tl86.onrender.com/jsdoc/index.html |
 | Dépôt GitHub | https://github.com/Auderga/port-russell |
 
 > L'application est hébergée sur l'offre gratuite de Render : après une période d'inactivité,
@@ -42,7 +41,7 @@ les **réservations** des plaisanciers et les **comptes utilisateurs** de la cap
 | Base de données | MongoDB (MongoDB Atlas) avec Mongoose |
 | Pages | EJS (moteur de templates), HTML, CSS, JavaScript (fetch) |
 | Authentification | JSON Web Token (cookie HttpOnly ou en-tête `Authorization: Bearer`), bcryptjs |
-| Documentation | Swagger UI (API), JSDoc (code) |
+| Documentation | Swagger UI (API) |
 | Hébergement | Render |
 
 ## 🗂️ Architecture
@@ -64,7 +63,6 @@ port-russell/
 ├── public/                 # CSS et JavaScript du navigateur (appels à l'API)
 ├── scripts/create-admin.js # Création du compte administrateur
 ├── docs/swagger.js         # Documentation OpenAPI de l'API
-├── docs/jsdoc/             # Documentation du code générée par JSDoc
 └── .env.example            # Modèle des variables d'environnement
 ```
 
@@ -171,13 +169,11 @@ Le détail de chaque route (paramètres, corps, réponses) est dans la
 
 ## 📖 Documentation du code
 
-Le code est commenté au format **JSDoc**. Pour régénérer la documentation dans `docs/jsdoc/` :
+Le code peut être documenté au format **JSDoc**. Pour générer la documentation dans `docs/jsdoc/` :
 
 ```bash
 npm run doc
 ```
-
-Elle est aussi consultable en ligne : https://port-russell-tl86.onrender.com/jsdoc/index.html
 
 ## 🚀 Déploiement (Render)
 
